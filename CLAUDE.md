@@ -7,9 +7,10 @@ para congresos, ferias y eventos corporativos. Hecha con la plantilla `drobles-p
 - Cliente en Metrics: `Audiovideoalquiler` (id `6ae517482abbbffad435c3f5`). Estrategia: venta de ticket alto,
   agenda de citas, objetivo leads. Tono profesional → **la landing trata de usted** (como el VSL).
 - Quien habla: **Edwin Solís**. VSL en Wistia `yptmnwibd5` (~11 min).
-- Repo: `BAKANO-PROJECTS/Audio-video-alquiler---landing` (privado). En Vercel Hobby no hay deploy por push:
-  **cada cambio se publica con `vercel deploy --prod --yes --scope bakano-proyects`**.
-- Publicada en `https://audiovideoalquiler-landing.vercel.app` (proyecto Vercel `audiovideoalquiler-landing`, equipo `bakano-proyects`; un solo dominio, sin alias).
+- Repo: `BAKANO-PROJECTS/Audio-video-alquiler---landing` (público), conectado a Vercel:
+  **cada push a `main` publica a producción**.
+- Publicada en `https://audiovideoalquiler-landing.vercel.app` (proyecto Vercel `audiovideoalquiler-landing`,
+  equipo `proyectos-de-diego`, plan Pro). El proyecto anterior en `bakano-proyects` se borró (dic. 2026).
 - Puerto local: **5174** (`pnpm dev --port 5174 --strictPort`).
 
 ## Flujo
