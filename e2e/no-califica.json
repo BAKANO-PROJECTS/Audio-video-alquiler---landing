@@ -1,0 +1,18 @@
+[
+  {"goto": "/?fbclid=TEST_e2e&utm_source=facebook&utm_medium=paid&utm_campaign=TEST-e2e&utm_content=anuncio-test"},
+  {"click": "[data-cta=registro]"},
+  {"fill": {"[data-field=nombre]": "Test Bakano", "[data-field=apellido]": "Prueba No Califica", "[data-field=email]": "prueba.nocalifica@bakano-test.com", "[data-field=phone]": "0994445566"}},
+  {"click": "form [type=submit]"},
+  {"wait_url": "**/ver-video"},
+  {"shot": "ver-video"},
+  {"click": "[data-cta=calificar]"},
+  {"click": "label:has(input[value=congreso])"},
+  {"click": "label:has(input[value=dos_a_tres])"},
+  {"click": "label:has(input[value=de_100_a_300])"},
+  {"click": "label:has(input[value=menos_de_6k])"},
+  {"fill": {"[data-field=objetivo]": "Congreso de tres días en marzo en un hotel de Guayaquil con transmisión en vivo"}},
+  {"click": "[data-field=consent]"},
+  {"click": "form [type=submit]"},
+  {"wait_url": "**/sin-espacio"},
+  {"shot": "final"}
+]
