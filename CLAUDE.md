@@ -9,7 +9,7 @@ para congresos, ferias y eventos corporativos. Hecha con la plantilla `drobles-p
 - Quien habla: **Edwin Solís**. VSL en Wistia `yptmnwibd5` (~11 min).
 - Repo: `BAKANO-PROJECTS/Audio-video-alquiler---landing` (privado). En Vercel Hobby no hay deploy por push:
   **cada cambio se publica con `vercel deploy --prod --yes --scope bakano-proyects`**.
-- Dominio: `https://audiovideoalquiler-landing.vercel.app` (uno solo, sin alias).
+- Publicada en `https://audiovideoalquiler-landing.vercel.app` (proyecto Vercel `audiovideoalquiler-landing`, equipo `bakano-proyects`; un solo dominio, sin alias).
 - Puerto local: **5174** (`pnpm dev --port 5174 --strictPort`).
 
 ## Flujo
@@ -46,4 +46,3 @@ Animación: GSAP + ScrollTrigger, una vez por visita, con versión suave para `p
 - Workflows de GHL que reciben los webhooks (snapshot de Bakano) y prueba `--mode ghl`.
 - Confirmar la regla de cualificación con el cliente.
 - Testimonios reales con nombre (no hay; la sección no se muestra).
-- Deploy en Vercel.
