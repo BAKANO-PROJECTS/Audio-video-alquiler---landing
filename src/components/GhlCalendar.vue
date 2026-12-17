@@ -107,7 +107,7 @@ onUnmounted(() => window.removeEventListener('message', onMessage))
     </button>
 
     <p v-if="booked" class="ghlcal__ok" role="status">
-      <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Cita agendada. Te llega la confirmación a tu correo.
+      <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Visita agendada. Le llega la confirmación a su correo.
     </p>
 
     <div v-if="open" class="ghlcal__frame">
@@ -116,7 +116,7 @@ onUnmounted(() => window.removeEventListener('message', onMessage))
         ref="iframeEl"
         :src="src"
         :style="{ height: height + 'px' }"
-        title="Agenda tu cita"
+        title="Agende su visita técnica"
         allow="payment"
         scrolling="no"
       ></iframe>

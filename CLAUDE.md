@@ -1,86 +1,49 @@
-# landings-vsl — plantilla neutra de funnel VSL (Bakano)
+# Audiovideoalquiler — funnel VSL (Bakano)
 
-Plantilla de la skill `landings-vsl` (`~/.claude/skills/landings-vsl`). **No es un cliente**: no agregar contenido, pixel,
-webhooks ni calendarios reales aquí. Para un cliente se clona en un repo nuevo (ver README).
-Cuando la uses para un cliente, reescribe este archivo con: cliente, flujo, config, envíos y pendientes.
+Landing de **Audiovideoalquiler** (Guayaquil): producción técnica de audio, video, iluminación y escenario
+para congresos, ferias y eventos corporativos. Hecha con la plantilla `drobles-png/landings-vsl`
+(skill `landings-vsl`, ver su CLAUDE.md original en el historial de git para el detalle de la plantilla).
 
-## Stack
-Vue 3 + Vite 7 + TypeScript · SCSS · Pinia · vue-router · pnpm · libphonenumber-js ·
-Font Awesome 6 por CDN · Geist por Google Fonts · función de Vercel `api/capi.ts`.
+- Cliente en Metrics: `Audiovideoalquiler` (id `6ae517482abbbffad435c3f5`). Estrategia: venta de ticket alto,
+  agenda de citas, objetivo leads. Tono profesional → **la landing trata de usted** (como el VSL).
+- Quien habla: **Edwin Solís**. VSL en Wistia `yptmnwibd5` (~11 min).
+- Repo: `BAKANO-PROJECTS/Audio-video-alquiler---landing` (privado). En Vercel Hobby no hay deploy por push:
+  **cada cambio se publica con `vercel deploy --prod --yes --scope bakano-proyects`**.
+- Dominio: `https://audiovideoalquiler-landing.vercel.app` (uno solo, sin alias).
+- Puerto local: **5174** (`pnpm dev --port 5174 --strictPort`).
 
-## Comandos
-`pnpm install` · `pnpm dev` (`--host` para el celular) · `pnpm dev:api` (vercel dev, front + /api) ·
-`pnpm type-check` · `pnpm build` · `pnpm format`
+## Flujo
+`/` (registro) → `/ver-video` → cualificación → `/agendar` (calendario GHL) → `/cita-confirmada`.
+No califica → `/sin-espacio`. Sin pago (`PAYMENT_ENABLED = false`). La "reunión" es la **visita técnica sin costo**.
 
-## Dónde está cada cosa
-- `src/config/funnel.ts` — TODO lo que cambia por cliente. Vacío = esa integración se omite.
-  `PAYMENT_ENABLED` registra o no `/pago` y `/inscripcion-confirmada`; `PAYMENT_PROVIDER` elige
-  `'payphone'` (Cajita, pago verificado) o `'link'` (botón a `PAYMENT_URL`, sin verificación).
-- `src/content/copy.ts` — todos los textos (marcadores `[…]`). `SEO` = título/descr. por ruta.
-  `LANDING.testimonials` y `LANDING.team`: opcionales, vacíos = la sección no aparece (solo reales).
-- `src/components/TestimonialsSection.vue`, `TeamSection.vue`, `PersonAvatar.vue` (foto o iniciales).
-- Portada del video en la landing: `VSL_POSTER` (Cloudinary) → `VSL_POSTER_FALLBACK` (public/) → recuadro.
-- `src/utils/qualification.ts` — preguntas, `OBJETIVO` (pregunta abierta) y `qualifies()`.
-- `src/utils/ghl.ts` — contrato GHL (`buildPayload`, `trackStage`, `postToGhl`, `buildNota`, `fbq`).
-- `src/utils/fbclid.ts` — `captureFbParams()` (en cada vista de entrada: `/` y `/ver-video`) y
-  `getStoredFbParams()` (fbc/fbp primero de las cookies del pixel).
-- `api/lead.ts` — **un solo punto por lead**: recibe `{webhook_url, payload, meta}`, entrega a GHL con 3 intentos
-  y solo si GHL lo recibió manda la CAPI (mismo `event_id`). El navegador dispara el Pixel solo si `/api/lead`
-  responde 200. Cada lead deja una línea JSON en los logs de Vercel (`lead`, `etapa`, `event_id`, `ghl`, `meta`,
-  sin datos personales) para cuadrar Meta vs GHL. Solo acepta webhooks de `*.leadconnectorhq.com`.
-- `api/_meta.ts` — envío a la CAPI compartido (hash, IP, user agent, código de prueba).
-- `src/utils/capi.ts` + `api/capi.ts` — CAPI para eventos sin GHL (hoy solo ViewContent); no corre en localhost.
-- `src/components/CountdownTimer.vue` — temporizador del encabezado: ciclos de `TIMER_CYCLE_HOURS` (12) anclados a la hora
-  de Ecuador, se reinicia solo; textos en `LANDING.timer` (`short` = celular).
-- `src/components/GhlCalendar.vue` — iframe de GHL: alto automático, prefill, Schedule + `cita_agendada`.
-- `src/styles/tokens.scss` — colores/tipografía (se inyecta en cada `<style lang="scss">`; solo
-  variables y mixins). `global.scss` — botones, campos, modales.
-- `vite.config.ts` — plugin `metaPixel`: lee `META_PIXEL_ID` de la config e inyecta el snippet del
-  pixel en `index.html` (vacío = sin pixel; el snippet no carga en localhost). Plugin
-  `organizationJsonLd`: JSON-LD de la empresa con CLIENT/SITE_URL/LOGO_URL/LEGAL (sin nombre, nada).
-- `api/capi.ts` y `api/lead.ts` — solo los 6 eventos del funnel, solo mismo origen (403 si no), token en el cuerpo.
-- Payphone: `api/payphone-order.ts` (fija el monto en `PRICE_CENTS` y entrega token/storeId),
-  `api/payphone-confirm.ts` (confirma con Payphone; Purchase solo si statusCode 3 y el monto
-  correcto), `src/utils/payphone.ts` (carga la Cajita). Env vars de Vercel: `PAYPHONE_TOKEN`,
-  `PAYPHONE_STORE_ID`; sin ellas `/pago` muestra el plan B (WhatsApp/Instagram). `vercel.json`
-  manda `Referrer-Policy: origin-when-cross-origin` (lo exige la Cajita).
-- En localhost **no sale nada a GHL** (consola `[GHL stub]`) salvo con `?ghl=1` en la URL. Con `?ghl=1` en local va directo
-  al webhook (no hay `/api` en `pnpm dev`).
+## Config (`src/config/funnel.ts`)
+- Webhooks GHL (subcuenta `I5au5HmaiV7uoRCZftm2`): contacto `…YNVOq2NuxwWYWkOMqaWk`, cualificación `…mVNpqnyT8lGpr7b1NjcW`.
+- Calendario: `wmkXuzVYfmbiw2TPvIcB` (frame id `wmkXuzVYfmbiw2TPvIcB_1797542054260`).
+- `STORAGE_PREFIX = 'ava'`, `FUNNEL_TAG = 'funnel-audiovideoalquiler'`.
 
-## Envíos
-Los eventos con contacto salen por `/api/lead`: GHL primero y Meta solo si GHL lo recibió (Meta y GHL
-cuentan los mismos leads). Ver `api/lead.ts`.
+## Cualificación (`src/utils/qualification.ts`)
+Preguntas: `evento` (congreso · feria · lanzamiento · servicio_puntual), `duracion`, `asistentes`,
+`presupuesto` (de_6k_a_9k · mas_de_9k · sin_definir · menos_de_6k) + abierta `objetivo` (cuándo y dónde).
+**Regla** (Fase 3 del VSL): va a `/sin-espacio` quien elige `servicio_puntual` **o** `menos_de_6k`.
+Pendiente de confirmar con el cliente.
 
-| Momento | GHL (webhook · etapa) | Meta (Pixel + CAPI, mismo event_id) |
-|---|---|---|
-| Registro | contacto · `registro` (abandono con email/tel: `registro_parcial`) | CompleteRegistration |
-| /ver-video | — | ViewContent |
-| Cualificación | cualificación · `cualificacion` (+ `califica`, `resultado`, `*_label`, `objetivo`) | Lead (solo si califica) |
-| Cita | contacto · `cita_agendada` | Schedule |
-| /pago | contacto · `pago_iniciado` | InitiateCheckout |
-| /inscripcion-confirmada | contacto · `pagado` (Payphone: solo pago aprobado; link: 1 vez por dispositivo) | Purchase (Payphone: event_id `purchase_<transactionId>`) |
+## Diseño
+Estructura corta de 4 secciones (`src/views/FunnelView.vue`): hero oscuro con el video · banda roja con los
+4 "canales" (personal, productor técnico, equipos, riesgo) · proceso en pestañas (`ProcessSection.vue`, con
+visual por etapa: hoja de preguntas, plano del salón, propuesta, jornada de congreso) · Edwin con línea de tiempo
+1992 → 2008 → hoy y el rango de $6.000–$9.000 del VSL.
+Recurso visual: la órbita roja del logo (`OrbitMark.vue`), dibujada con GSAP en el hero y en la sección de Edwin.
+Tipografía Barlow Condensed (titulares) + Barlow. Rojo `#cf1f35` del logo.
+Referencias: Live Group (titular condensado sobre escenario), EMS Events (banda de color fuerte), plantilla Vynight (consola por canales).
+Animación: GSAP + ScrollTrigger, una vez por visita, con versión suave para `prefers-reduced-motion`.
 
-Etapas en minúscula con guion bajo (`pago_iniciado`); tags con guion (`step-3-pago-iniciado`).
-
-## Convenciones (el e2e depende de ellas)
-- `data-field` en cada input: `nombre`, `apellido`, `email`, `phone`, `pais`, `ciudad` (si `ASK_CITY`),
-  `objetivo`, `consent`.
-- `data-cta="registro"` en cada botón que abre el registro; `data-cta="calificar"` en el CTA de /ver-video.
-- Opciones de cualificación: `<label>` que envuelve `<input type="radio" value="…">`.
-- Rutas privadas con `noindex` (y `Disallow` en `public/robots.txt`).
-- Guards: `/agendar` y `/pago` exigen contacto (en localhost no, para diseñar); `/inscripcion-confirmada`
-  exige contacto siempre con `'link'` (con Payphone no: el pago se verifica en el servidor); `/agendar` además exige haber calificado; `/cita-confirmada` exige cita < 24 h.
-
-## localStorage / sessionStorage (`<STORAGE_PREFIX>_…`)
-`_contact` · `_qualification` · `_disq_at` · `_booked_at` · `_purchase_at` (Payphone: `_purchase_at_<transactionId>`) · `_fb` (sessionStorage)
-
-## Pruebas
-`e2e/agenda.json` y `e2e/pago.json` para `~/.claude/skills/landings-vsl/scripts/e2e_funnel.py` (ver README).
-Nunca dejar URLs de prueba en la config al hacer commit.
-
-## No hacer
-- No inventar cifras, testimonios ni escasez. "Quedan N cupos" solo con una cifra real del cliente;
-  si su capacidad es grande, no se muestran cupos (basta el temporizador).
-- No dejar `META_CAPI_TEST_EVENT_CODE` en producción.
-- Los flujos de GHL no llevan la acción *Meta Conversion API* para los eventos que ya manda la
-  landing (no tiene Event ID: duplicaría). Ver `references/meta.md` de la skill.
+## Pendientes
+- **Foto de Edwin Solís** para la portada del video (`VSL_POSTER`) — hoy se muestra la órbita de la marca.
+- **Datos legales**: razón social, RUC, correo (`LEGAL`). Bloquea la pauta.
+- Instagram / Facebook del cliente (`CLIENT`).
+- **Pixel ID y token de CAPI** de Meta (los tiene el equipo de Bakano).
+- `public/og-image.png` (1200×630) — `og:image` ya apunta ahí.
+- Workflows de GHL que reciben los webhooks (snapshot de Bakano) y prueba `--mode ghl`.
+- Confirmar la regla de cualificación con el cliente.
+- Testimonios reales con nombre (no hay; la sección no se muestra).
+- Deploy en Vercel.

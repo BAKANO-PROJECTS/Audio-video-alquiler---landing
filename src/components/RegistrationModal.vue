@@ -69,11 +69,11 @@ const countryName = computed(() => names.of(parsedPhone.value?.country ?? form.v
 const errors = computed(() => {
   const e: Record<string, string> = {}
   const f = form.value
-  if (f.nombre.trim().length < 2) e.nombre = 'Ingresa tu nombre'
-  if (f.apellido.trim().length < 2) e.apellido = 'Ingresa tu apellido'
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) e.email = 'Revisa tu correo'
+  if (f.nombre.trim().length < 2) e.nombre = 'Ingrese su nombre'
+  if (f.apellido.trim().length < 2) e.apellido = 'Ingrese su apellido'
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) e.email = 'Revise su correo'
   if (!phoneE164.value) e.phone = 'Número inválido para el país elegido'
-  if (ASK_CITY && f.ciudad.trim().length < 2) e.ciudad = 'Ingresa tu ciudad'
+  if (ASK_CITY && f.ciudad.trim().length < 2) e.ciudad = 'Ingrese su ciudad'
   return e
 })
 const showError = (field: string) => (touched.value[field] ? errors.value[field] : '')

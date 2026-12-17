@@ -21,41 +21,55 @@ export interface Question {
 
 export const QUESTIONS = [
   {
-    key: 'perfil',
-    title: '[Pregunta 1: ¿Qué te describe mejor?]',
-    noteLabel: 'Perfil',
+    key: 'evento',
+    title: '¿Qué tipo de evento está organizando?',
+    noteLabel: 'Evento',
     options: [
-      { value: 'perfil_a', label: '[Perfil ideal A]' },
-      { value: 'perfil_b', label: '[Perfil ideal B]' },
-      { value: 'solo_info', label: '[Solo quiero informarme por ahora]' },
+      { value: 'congreso', label: 'Congreso o convención' },
+      { value: 'feria', label: 'Feria' },
+      { value: 'lanzamiento', label: 'Lanzamiento o evento corporativo' },
+      { value: 'servicio_puntual', label: 'Un servicio puntual (por ejemplo, sonido para una reunión pequeña)' },
     ],
   },
   {
-    key: 'situacion',
-    title: '[Pregunta 2: ¿En qué punto estás hoy?]',
-    noteLabel: 'Situación',
+    key: 'duracion',
+    title: '¿Cuántos días dura el evento?',
+    noteLabel: 'Duración',
     options: [
-      { value: 'empezando', label: '[Estoy empezando]' },
-      { value: 'en_marcha', label: '[Ya lo hago y quiero crecer]' },
+      { value: 'un_dia', label: 'Un día' },
+      { value: 'dos_a_tres', label: 'De dos a tres días' },
+      { value: 'cuatro_o_mas', label: 'Cuatro días o más' },
     ],
   },
   {
-    key: 'inversion',
-    title: '[Pregunta 3: ¿Cómo piensas invertir?]',
-    noteLabel: 'Inversión',
+    key: 'asistentes',
+    title: '¿Cuántos asistentes espera?',
+    noteLabel: 'Asistentes',
     options: [
-      { value: 'tengo_capital', label: '[Tengo el capital para invertir]' },
-      { value: 'financiamiento', label: '[Con financiamiento o un socio]' },
-      { value: 'sin_presupuesto', label: '[Por ahora no tengo cómo invertir]' },
+      { value: 'hasta_100', label: 'Hasta 100' },
+      { value: 'de_100_a_300', label: 'De 100 a 300' },
+      { value: 'de_300_a_1000', label: 'De 300 a 1.000' },
+      { value: 'mas_de_1000', label: 'Más de 1.000' },
+    ],
+  },
+  {
+    key: 'presupuesto',
+    title: '¿Qué presupuesto tiene asignado para la parte técnica?',
+    noteLabel: 'Presupuesto',
+    options: [
+      { value: 'de_6k_a_9k', label: 'Entre $6.000 y $9.000' },
+      { value: 'mas_de_9k', label: 'Más de $9.000' },
+      { value: 'sin_definir', label: 'Todavía no está definido' },
+      { value: 'menos_de_6k', label: 'Menos de $6.000' },
     ],
   },
 ] as const satisfies readonly Question[]
 
 /** Último paso: pregunta abierta (va a GHL como `objetivo`). */
 export const OBJETIVO = {
-  title: '[Pregunta abierta: ¿Qué quieres lograr?]',
-  placeholder: '[Ejemplo de respuesta que oriente al lead]',
-  minWords: 10,
+  title: '¿Cuándo y dónde es su evento?',
+  placeholder: 'Ej.: congreso de tres días en marzo, en el salón de un hotel en Guayaquil, con transmisión en vivo',
+  minWords: 6,
 }
 
 export type QuestionKey = (typeof QUESTIONS)[number]['key']
@@ -70,12 +84,11 @@ export function labelFor(key: QuestionKey, value: string): string {
 }
 
 // ── Regla de cualificación ────────────────────────────────────────────────────
-// Por defecto se descarta solo a quien viene "a informarse" o no tiene cómo invertir.
-// El resto de respuestas no descalifica: sirven para preparar la reunión.
-// Ajustar con el cliente (quién SÍ es cliente) y documentarlo en el CLAUDE.md del proyecto.
+// Regla (VSL, Fase 3): el proceso es para eventos completos y un evento corporativo va de $6.000 a $9.000.
+// Sale a /sin-espacio quien pide un servicio puntual O tiene menos de $6.000. Confirmar con el cliente.
 const DISQUALIFY: Partial<Record<QuestionKey, readonly string[]>> = {
-  perfil: ['solo_info'],
-  inversion: ['sin_presupuesto'],
+  evento: ['servicio_puntual'],
+  presupuesto: ['menos_de_6k'],
 }
 
 export function qualifies(a: Answers): boolean {

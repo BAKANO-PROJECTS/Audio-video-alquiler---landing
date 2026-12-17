@@ -4,8 +4,8 @@
 
 // ── Cliente ───────────────────────────────────────────────────────────────────
 export const CLIENT = {
-  name: '', // nombre comercial que se muestra: "Mi Marca"
-  person: '', // quien habla en el VSL: "Juan Pérez"
+  name: 'Audiovideoalquiler', // nombre comercial que se muestra
+  person: 'Edwin Solís', // quien habla en el VSL
   instagram: '', // URL completa
   facebook: '',
 }
@@ -16,7 +16,7 @@ export const BRAND_NAME = CLIENT.name || '[Marca]'
 export const PERSON_NAME = CLIENT.person || '[Nombre de quien habla]'
 
 // Dominio público (canonical, og:url). Vacío = window.location.origin
-export const SITE_URL = ''
+export const SITE_URL = 'https://audiovideoalquiler-landing.vercel.app'
 
 // ── Meta ──────────────────────────────────────────────────────────────────────
 // vite.config.ts inyecta el snippet del pixel en index.html con este id (vacío = sin pixel).
@@ -24,12 +24,12 @@ export const SITE_URL = ''
 export const META_PIXEL_ID = ''
 
 // ── GoHighLevel (subcuenta DEL CLIENTE) ───────────────────────────────────────
-export const GHL_CONTACT_WEBHOOK = '' // "obtener contacto"
-export const GHL_QUALIFICATION_WEBHOOK = '' // "obtener cualificación"
-export const GHL_BOOKING_CALENDAR = '' // URL del src del iframe del código de inserción
+export const GHL_CONTACT_WEBHOOK = 'https://services.leadconnectorhq.com/hooks/I5au5HmaiV7uoRCZftm2/webhook-trigger/YNVOq2NuxwWYWkOMqaWk' // "obtener contacto"
+export const GHL_QUALIFICATION_WEBHOOK = 'https://services.leadconnectorhq.com/hooks/I5au5HmaiV7uoRCZftm2/webhook-trigger/mVNpqnyT8lGpr7b1NjcW' // "obtener cualificación"
+export const GHL_BOOKING_CALENDAR = 'https://api.leadconnectorhq.com/widget/booking/wmkXuzVYfmbiw2TPvIcB' // URL del src del iframe del código de inserción
 // Id del iframe en formato del código de inserción de GHL (<calendarId>_<timestamp>);
 // form_embed.js lo usa para el alto automático. Cópialo del embed que manda el cliente.
-export const GHL_BOOKING_FRAME_ID = ''
+export const GHL_BOOKING_FRAME_ID = 'wmkXuzVYfmbiw2TPvIcB_1797542054260'
 
 // ── Imágenes ──────────────────────────────────────────────────────────────────
 // Portada del video en la landing (foto de quien habla). URL de Cloudinary (f_auto,q_auto,w_1200).
@@ -37,10 +37,10 @@ export const GHL_BOOKING_FRAME_ID = ''
 export const VSL_POSTER = ''
 export const VSL_POSTER_FALLBACK = '' // ej. '/vsl-poster.webp'
 // Logo como URL absoluta (para el JSON-LD de la empresa). Vacío = el JSON-LD va sin logo.
-export const LOGO_URL = ''
+export const LOGO_URL = 'https://res.cloudinary.com/xivqv1l8/image/upload/v1795029098/resources/6ae517482abbbffad435c3f5/kzfo5dqrshzxakqlwqzu.png'
 
 // ── Video ─────────────────────────────────────────────────────────────────────
-export const WISTIA_MEDIA_ID = ''
+export const WISTIA_MEDIA_ID = 'yptmnwibd5'
 // Segundos que el CTA de /ver-video queda bloqueado (0 = sin bloqueo). En localhost son 3 s.
 export const CTA_UNLOCK_SECONDS = 120
 
@@ -81,15 +81,15 @@ export const EVENT_DURATION_MIN = 90
 export const LEGAL = {
   razonSocial: '',
   ruc: '',
-  ciudad: '',
+  ciudad: 'Guayaquil',
   email: '',
 }
 
 // Prefijo de las claves de localStorage/sessionStorage (2-3 letras del cliente)
-export const STORAGE_PREFIX = 'fn'
+export const STORAGE_PREFIX = 'ava'
 
 // Nombre del funnel para tags y notas de GHL ("funnel-micliente")
-export const FUNNEL_TAG = 'funnel'
+export const FUNNEL_TAG = 'funnel-audiovideoalquiler'
 
 export const IS_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)
 

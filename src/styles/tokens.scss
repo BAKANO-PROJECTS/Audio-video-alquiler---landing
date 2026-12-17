@@ -3,35 +3,37 @@
 // Para un cliente nuevo: cambiar los colores de "Marca" y la familia tipográfica.
 
 // ── Marca (neutros por defecto: reemplazar con los del cliente) ───────────────
-$primary: #0057ff; // CTAs, enlaces, acentos
-$primary-hover: #0046cc;
+$primary: #cf1f35; // rojo del logo (AV)
+$primary-hover: #a9172a;
 $on-primary: #ffffff; // texto sobre $primary (contraste 4.5:1 mínimo)
-$primary-soft: #e6eeff; // fondos de chips y opciones seleccionadas
+$primary-soft: #fbe9eb; // fondos de chips y opciones seleccionadas
 
 // ── Neutros ───────────────────────────────────────────────────────────────────
-$surface: #f6f7f9; // fondo de página
+$surface: #f5f4f2; // fondo de página
 $raised: #ffffff; // tarjetas, modales
-$surface-dark: #07090e; // secciones oscuras (hero de cierre, footer)
-$line: #dce0e7; // bordes de 1px
-$ink: #07090e; // texto principal
-$ink-muted: #576071; // texto secundario
-$ink-on-dark: #f2f4f8;
-$ink-on-dark-muted: #a3abba;
+$surface-dark: #0c0c0e; // negro de escenario // secciones oscuras (hero de cierre, footer)
+$line: #e0ddd8; // bordes de 1px
+$ink: #111113; // texto principal
+$ink-muted: #5a5a60; // texto secundario
+$ink-on-dark: #f4f3f1;
+$ink-on-dark-muted: #a8a7ad;
 
 // ── Estados ───────────────────────────────────────────────────────────────────
 $success: #0f8a4b;
 $error: #d1142a;
 
 // ── Tipografía (se carga en index.html desde Google Fonts) ────────────────────
-$font-sans: 'Geist', 'Inter', system-ui, sans-serif;
+$font-sans: 'Barlow', system-ui, sans-serif;
+$font-display: 'Barlow Condensed', 'Barlow', system-ui, sans-serif; // titulares
 $font-mono: 'Geist Mono', ui-monospace, monospace;
 
 // ── Forma ─────────────────────────────────────────────────────────────────────
-$radius-sm: 6px;
-$radius-md: 12px;
-$radius-lg: 20px;
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 12px;
 $shadow-modal: 0 24px 64px rgba(7, 9, 14, 0.22);
-$content-width: 1080px;
+$content-width: 1160px;
+$ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
 @mixin eyebrow {
   font-family: $font-mono;
