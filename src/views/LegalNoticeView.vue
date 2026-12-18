@@ -8,7 +8,7 @@ const site = SITE_URL || window.location.origin
 </script>
 
 <template>
-  <LegalLayout title="Aviso legal" updated="[mes y año]">
+  <LegalLayout title="Aviso legal" updated="diciembre de 2026">
     <h2>1. Titular del sitio</h2>
     <ul>
       <li><strong>Razón social:</strong> {{ v(LEGAL.razonSocial) }}</li>
@@ -19,8 +19,8 @@ const site = SITE_URL || window.location.origin
 
     <h2>2. Objeto</h2>
     <p>
-      El sitio <strong>{{ site }}</strong> informa sobre [qué ofrece {{ BRAND_NAME }}] y permite
-      registrarse y agendar una reunión con su equipo.
+      El sitio <strong>{{ site }}</strong> informa sobre los servicios de audio, video, iluminación y escenario de {{ BRAND_NAME }} para congresos, ferias y eventos corporativos, y permite
+      registrarse y agendar una visita técnica sin costo con su equipo.
     </p>
 
     <h2>3. Uso del sitio</h2>

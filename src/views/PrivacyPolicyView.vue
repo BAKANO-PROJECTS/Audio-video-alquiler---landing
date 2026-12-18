@@ -8,7 +8,7 @@ const site = SITE_URL || window.location.origin
 </script>
 
 <template>
-  <LegalLayout title="Política de privacidad" updated="[mes y año]">
+  <LegalLayout title="Política de privacidad" updated="diciembre de 2026">
     <p>
       En {{ BRAND_NAME }} cuidamos tus datos personales. Aquí te explicamos qué datos recogemos en
       <strong>{{ site }}</strong> (el "sitio"), para qué los usamos y cómo puedes ejercer tus derechos,
