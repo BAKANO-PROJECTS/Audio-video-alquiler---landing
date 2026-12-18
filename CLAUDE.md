@@ -43,7 +43,7 @@ Animación: GSAP + ScrollTrigger, una vez por visita, con versión suave para `p
 - **Datos legales**: razón social, RUC, correo (`LEGAL`). Bloquea la pauta.
 - Instagram / Facebook del cliente (`CLIENT`).
 - **Pixel ID y token de CAPI** de Meta (los tiene el equipo de Bakano).
-- `public/og-image.png` (1200×630) — `og:image` ya apunta ahí.
+- `public/og-image.png` (1200×630) es **provisional** (logo + titular del SEO); rehacerla con la foto de Edwin cuando llegue.
 - Workflows de GHL que reciben los webhooks (snapshot de Bakano) y prueba `--mode ghl`.
 - Confirmar la regla de cualificación con el cliente.
 - Testimonios reales con nombre (no hay; la sección no se muestra).
