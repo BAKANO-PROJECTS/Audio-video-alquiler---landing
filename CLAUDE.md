@@ -42,7 +42,9 @@ Animación: GSAP + ScrollTrigger, una vez por visita, con versión suave para `p
 - **Foto de Edwin Solís** para la portada del video (`VSL_POSTER`) — hoy se muestra la órbita de la marca.
 - **Datos legales**: razón social, RUC, correo (`LEGAL`). Bloquea la pauta.
 - Instagram / Facebook del cliente (`CLIENT`).
-- **Pixel ID y token de CAPI** de Meta (los tiene el equipo de Bakano).
+- Meta conectado (dic. 2026): Pixel `40777587068522328` en `funnel.ts`; `META_PIXEL_ID` y `META_CAPI_TOKEN` en Vercel
+  (production y preview). **El evento de servidor sale de la landing (`/api/capi`)**: en los workflows de GHL
+  NO poner la acción "Meta Conversion API" (duplicaría). Falta verificar la deduplicación con el código de prueba (e2e `--mode meta`).
 - `public/og-image.png` (1200×630) es **provisional** (logo + titular del SEO); rehacerla con la foto de Edwin cuando llegue.
 - Workflows de GHL que reciben los webhooks (snapshot de Bakano) y prueba `--mode ghl`.
 - Confirmar la regla de cualificación con el cliente.
