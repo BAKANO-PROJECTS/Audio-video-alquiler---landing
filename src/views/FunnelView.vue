@@ -95,7 +95,34 @@ function animate() {
           ease: 'expo.out',
           scrollTrigger: { trigger: '.band', start: 'top 80%', once: true },
         })
+
+        // Medidores "en vivo": cada canal sube y baja como un VU con audio real
+        const levels = gsap.utils.toArray<HTMLElement>('.meter__mask').map((m) =>
+          gsap.to(m, {
+            scaleY: () => gsap.utils.random(0.05, 0.7),
+            duration: () => gsap.utils.random(0.12, 0.32),
+            ease: 'power1.inOut',
+            repeat: -1,
+            repeatRefresh: true,
+            paused: true,
+          }),
+        )
+        ScrollTrigger.create({
+          trigger: '.band',
+          onToggle: ({ isActive }) => levels.forEach((t) => (isActive ? t.play() : t.pause())),
+        })
       }
+
+      // Luces del hero y punto "en vivo": solo corren mientras la sección está en pantalla
+      for (const sel of ['.hero', '.speaker']) {
+        ScrollTrigger.create({ trigger: sel, toggleClass: 'is-live' })
+      }
+
+      // Línea de tiempo de Edwin: la línea se traza de 1992 a hoy y los hitos aparecen en orden
+      gsap
+        .timeline({ scrollTrigger: { trigger: '.timeline', start: 'top 85%', once: true } })
+        .from('.timeline__line', { scaleX: 0, duration: reduce ? 0.3 : 1.2, ease: 'power2.inOut' })
+        .from('.timeline__item', { opacity: 0, y: reduce ? 0 : 12, stagger: 0.35, duration: 0.6, ease: 'expo.out' }, 0.1)
     },
   )
 }
@@ -124,6 +151,10 @@ onBeforeUnmount(() => {
 
     <!-- 1 · HERO -->
     <section class="hero" aria-labelledby="hero-title">
+      <!-- Rig de luces: tres cabezas móviles barriendo el escenario -->
+      <div class="rig" aria-hidden="true">
+        <span v-for="n in 3" :key="n" class="rig__beam"></span>
+      </div>
       <div class="wrap hero__inner">
         <div class="hero__copy">
           <h1 id="hero-title" class="hero__title">
@@ -171,6 +202,7 @@ onBeforeUnmount(() => {
           <li v-for="(p, i) in LANDING.pillars.items" :key="p.ch" class="channel">
             <span class="meter" aria-hidden="true">
               <i v-for="n in 8" :key="n" :class="{ hot: n > 6 - (i % 2) }"></i>
+              <b class="meter__mask"></b>
             </span>
             <div>
               <span class="channel__ch">{{ p.ch }}</span>
@@ -195,12 +227,15 @@ onBeforeUnmount(() => {
         <div class="speaker__copy">
           <h2 id="speaker-title" class="speaker__title">{{ S.title }}</h2>
           <blockquote class="speaker__quote">{{ S.text }}</blockquote>
-          <ol class="timeline" role="list">
-            <li v-for="s in S.stats" :key="s.value" class="timeline__item">
-              <span class="timeline__year">{{ s.value }}</span>
-              <span class="timeline__text">{{ s.label }}</span>
-            </li>
-          </ol>
+          <div class="timeline">
+            <span class="timeline__line" aria-hidden="true"></span>
+            <ol class="timeline__list" role="list">
+              <li v-for="s in S.stats" :key="s.value" class="timeline__item">
+                <span class="timeline__year">{{ s.value }}</span>
+                <span class="timeline__text">{{ s.label }}</span>
+              </li>
+            </ol>
+          </div>
           <p class="speaker__budget">
             <i class="fa-solid fa-circle-info" aria-hidden="true"></i>{{ S.budget }}
           </p>
@@ -253,6 +288,8 @@ onBeforeUnmount(() => {
 
 // ── 1 · Hero ──────────────────────────────────────────────────────────────────
 .hero {
+  position: relative;
+  overflow: hidden;
   padding: 56px 0 72px;
   background:
     radial-gradient(ellipse 60% 70% at 85% 0%, rgba($primary, 0.22), transparent 70%),
@@ -260,6 +297,7 @@ onBeforeUnmount(() => {
   color: $ink-on-dark;
 
   &__inner {
+    position: relative;
     display: grid;
     grid-template-columns: 1fr 1.05fr;
     gap: 48px;
@@ -307,6 +345,75 @@ onBeforeUnmount(() => {
   &__note {
     color: $ink-on-dark-muted;
     font-size: 0.85rem;
+  }
+}
+
+// Rig de luces: cabezas móviles colgadas del techo que barren despacio (solo transform)
+.rig {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  &__beam {
+    position: absolute;
+    top: -40px;
+    width: 260px;
+    height: 120%;
+    margin-left: -130px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04) 55%, transparent 85%);
+    clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%);
+    transform: rotate(var(--from));
+    transform-origin: 50% 0;
+
+    &:nth-child(1) {
+      left: 12%;
+      --from: -22deg;
+      --to: 14deg;
+    }
+    &:nth-child(2) {
+      left: 50%;
+      --from: 18deg;
+      --to: -18deg;
+      background: linear-gradient(180deg, rgba($primary, 0.32), rgba($primary, 0.08) 55%, transparent 85%);
+    }
+    &:nth-child(3) {
+      left: 88%;
+      --from: 22deg;
+      --to: -14deg;
+    }
+  }
+}
+.is-live .rig__beam {
+  animation: sweep 7s ease-in-out infinite alternate;
+
+  &:nth-child(2) {
+    animation-duration: 9s;
+    animation-delay: -3s;
+  }
+  &:nth-child(3) {
+    animation-duration: 8s;
+    animation-delay: -5s;
+  }
+}
+@keyframes sweep {
+  to {
+    transform: rotate(var(--to));
+  }
+}
+@keyframes on-air {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-live .rig__beam,
+  .is-live .timeline__item:last-child::after {
+    animation: none;
   }
 }
 
@@ -471,7 +578,17 @@ onBeforeUnmount(() => {
 }
 
 .meter {
+  position: relative;
   display: flex;
+
+  // Tapa del color de la banda: al encogerse deja ver más barras (nivel de audio)
+  &__mask {
+    position: absolute;
+    inset: 0;
+    background: $primary;
+    transform: scaleY(0);
+    transform-origin: top;
+  }
   flex-direction: column-reverse;
   gap: 3px;
   padding-top: 4px;
@@ -572,28 +689,33 @@ onBeforeUnmount(() => {
 
 .timeline {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
   margin: 36px 0 0;
-  padding: 0;
-  list-style: none;
 
-  // La línea que une los años
-  &::before {
-    content: '';
+  // La línea que une los años (GSAP la traza de izquierda a derecha)
+  &__line {
     position: absolute;
     top: 6px;
     right: 0;
     left: 0;
-    height: 1px;
-    background: rgba(255, 255, 255, 0.22);
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.22), $primary);
+    transform-origin: left;
+
+    @media (max-width: 520px) {
+      display: none;
+    }
   }
 
-  @media (max-width: 520px) {
-    grid-template-columns: 1fr;
-    &::before {
-      display: none;
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (max-width: 520px) {
+      grid-template-columns: 1fr;
     }
   }
 
@@ -615,6 +737,21 @@ onBeforeUnmount(() => {
     &:last-child::before {
       background: $primary;
     }
+    // "Hoy" late como el punto rojo de "en vivo" de una consola
+    &:last-child::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 13px;
+      height: 13px;
+      border: 2px solid $primary;
+      border-radius: 50%;
+      opacity: 0;
+    }
+  }
+  .is-live &__item:last-child::after {
+    animation: on-air 1.8s $ease-out infinite;
   }
   &__year {
     display: block;
